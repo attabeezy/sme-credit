@@ -1,0 +1,182 @@
+{
+  "exported_at_utc": "2026-10-19T12:50:07.357942+00:00",
+  "analysis": {
+    "analysis_version": "0.1.0",
+    "purpose": "Evidence for professional review; no lending recommendation",
+    "business_id": "DEMO_MARKET_SHOP",
+    "currency": "GHS",
+    "source_sha256": "d75bdee1b48a8b4869280246224e231b7bd69488137d65c9735c71ea103f99d9",
+    "coverage": {
+      "first_transaction": "2026-01-01",
+      "last_transaction": "2026-04-30",
+      "observed_calendar_days": 120,
+      "days_with_transactions": 103,
+      "days_without_supplied_transactions": 17,
+      "statement_completeness_verified": false
+    },
+    "summary": {
+      "transactions": 231,
+      "accounts": 1,
+      "recorded_inflows": 31959.47,
+      "recorded_outflows": 23064.92,
+      "external_inflows": 31959.47,
+      "external_outflows": 23064.92,
+      "net_external_flow": 8894.55,
+      "inflow_outflow_ratio": 1.3856,
+      "daily_recorded_inflow_cv": 0.5072,
+      "unclassified_transactions": 0,
+      "missing_balance_transactions": 0,
+      "identified_inflow_coverage_pct": 100.0
+    },
+    "comparison": {
+      "current_start": "2026-04-01",
+      "current_end": "2026-04-30",
+      "previous_start": "2026-03-02",
+      "previous_end": "2026-03-31",
+      "current_inflows": 7444.04,
+      "previous_inflows": 7662.26,
+      "span_covers_both_windows": true,
+      "inflow_change_pct": -2.85
+    },
+    "monthly": [
+      {
+        "month": "2026-01",
+        "external_inflows": 8759.45,
+        "external_outflows": 5605.4,
+        "net_external_flow": 3154.05,
+        "transactions": 61
+      },
+      {
+        "month": "2026-02",
+        "external_inflows": 7831.34,
+        "external_outflows": 5269.0,
+        "net_external_flow": 2562.34,
+        "transactions": 53
+      },
+      {
+        "month": "2026-03",
+        "external_inflows": 7924.64,
+        "external_outflows": 6487.17,
+        "net_external_flow": 1437.47,
+        "transactions": 61
+      },
+      {
+        "month": "2026-04",
+        "external_inflows": 7444.04,
+        "external_outflows": 5703.35,
+        "net_external_flow": 1740.69,
+        "transactions": 56
+      }
+    ],
+    "categories": [
+      {
+        "category": "customer_receipt",
+        "inflows": 31359.47,
+        "outflows": 0.0,
+        "transactions": 103
+      },
+      {
+        "category": "debt_payment",
+        "inflows": 0.0,
+        "outflows": 1050.0,
+        "transactions": 3
+      },
+      {
+        "category": "operating_expense",
+        "inflows": 0.0,
+        "outflows": 3780.0,
+        "transactions": 21
+      },
+      {
+        "category": "owner_transfer",
+        "inflows": 600.0,
+        "outflows": 0.0,
+        "transactions": 1
+      },
+      {
+        "category": "supplier_payment",
+        "inflows": 0.0,
+        "outflows": 18234.92,
+        "transactions": 103
+      }
+    ],
+    "counterparties": [
+      {
+        "counterparty_id": "DEMO_CUSTOMER_1",
+        "inflows": 7868.13,
+        "share_of_known_inflows_pct": 24.62
+      },
+      {
+        "counterparty_id": "DEMO_CUSTOMER_4",
+        "inflows": 7141.95,
+        "share_of_known_inflows_pct": 22.35
+      },
+      {
+        "counterparty_id": "DEMO_CUSTOMER_2",
+        "inflows": 6634.26,
+        "share_of_known_inflows_pct": 20.76
+      },
+      {
+        "counterparty_id": "DEMO_CUSTOMER_5",
+        "inflows": 5516.14,
+        "share_of_known_inflows_pct": 17.26
+      },
+      {
+        "counterparty_id": "DEMO_CUSTOMER_3",
+        "inflows": 4198.99,
+        "share_of_known_inflows_pct": 13.14
+      },
+      {
+        "counterparty_id": "DEMO_OWNER",
+        "inflows": 600.0,
+        "share_of_known_inflows_pct": 1.88
+      }
+    ],
+    "account_balances": [
+      {
+        "account_id": "DEMO_ACCOUNT_1",
+        "balance_observations": 231,
+        "minimum_observed_balance": 2605.43,
+        "latest_observed_balance": 11394.55,
+        "latest_observation_at": "2026-04-30T11:00:00",
+        "negative_observations": 0,
+        "latest_timestamp_ambiguous": false
+      }
+    ],
+    "observations": [
+      {
+        "topic": "Recorded external cash flow",
+        "evidence": "31959.47 in and 23064.92 out; net 8894.55 GHS across 120 observed calendar days.",
+        "question": "Which inflows are sales, borrowing, owner funding, or transfers? Which business costs occur outside these accounts?"
+      },
+      {
+        "topic": "Coverage and activity",
+        "evidence": "Transactions appear on 103 of 120 calendar days between 2026-01-01 and 2026-04-30.",
+        "question": "Does the supplied file cover every relevant account and the full statement period, including cash activity?"
+      },
+      {
+        "topic": "Recent recorded inflows",
+        "evidence": "Last 30 calendar days: 7444.04; preceding 30 days: 7662.26. Change: -2.85%.",
+        "question": "Do timing, seasonality, missing records, or one-off transactions explain the difference?"
+      },
+      {
+        "topic": "Known inflow counterparties",
+        "evidence": "Largest known counterparty accounts for 24.62% of identified external inflows. Identified inflows cover 100.00% of all external inflows.",
+        "question": "Are counterparty identifiers stable, and what is the nature and continuity of these receipts?"
+      }
+    ],
+    "limitations": [
+      "Coverage is the first-to-last supplied transaction, not verified statement completeness.",
+      "Inflow is not verified sales; net flow is not profit or disposable income.",
+      "Only explicitly tagged internal transfers are excluded from external flows.",
+      "Transaction categories and counterparties are supplied labels, not independently verified."
+    ]
+  },
+  "professional_review": {
+    "reviewer": "",
+    "notes": "",
+    "follow_up": "",
+    "authorship": "User-entered; identity is not authenticated",
+    "decision_recorded": false
+  }
+}

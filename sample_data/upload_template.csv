@@ -1,0 +1,2 @@
+business_id,account_id,transaction_id,timestamp,direction,amount,currency,category,counterparty_id,balance_after
+DEMO_BUSINESS,DEMO_ACCOUNT,DEMO_TX_001,2026-01-01T10:00:00,in,250.00,GHS,customer_receipt,DEMO_CUSTOMER,1000.00

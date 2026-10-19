@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.streamlit/secrets.toml
+.env
+.env.*
+!.env.example
+.venv-*/
+.DS_Store
+Thumbs.db
+uploads/
+reports/
+dist/
+build/
+*.egg-info/
