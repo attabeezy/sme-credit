@@ -19,8 +19,9 @@ both dashboard checks, passed using `uv run --locked python -m unittest discover
 The first dashboard startup exceeded AppTest's 30-second timeout; a subsequent
 full run passed in 8.98 seconds without changing the timeout. The extracted ZIP's
 full suite also passed in 10.45 seconds.
-The original pip-based GitHub CI run passed; that does not validate the revised
-uv workflow before its own remote run completes.
+The uv-based [GitHub CI run](https://github.com/attabeezy/sme-credit/actions/runs/39260278411)
+passed on 2026-10-19 for commit `e2e0276`. Both Python 3.11 and 3.13 jobs
+successfully installed with `uv sync --locked` and ran the full test suite.
 
 ## Original starter verification
 
