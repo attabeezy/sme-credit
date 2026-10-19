@@ -1,11 +1,11 @@
-"""Dashboard smoke checks require the dependencies in requirements.txt."""
+"""Dashboard smoke checks use the project dependencies installed by uv sync."""
 
 import importlib.util
 import unittest
 from pathlib import Path
 
 
-@unittest.skipUnless(importlib.util.find_spec("streamlit"), "Install requirements.txt for UI checks")
+@unittest.skipUnless(importlib.util.find_spec("streamlit"), "Run uv sync --locked for UI checks")
 class DashboardTests(unittest.TestCase):
     def test_demo_renders_and_business_switch_clears_notes(self):
         from streamlit.testing.v1 import AppTest

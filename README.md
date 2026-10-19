@@ -17,18 +17,18 @@ fabricated businesses and 120 calendar days.
 
 ## Start here
 
-Use Python 3.11 or later. Python 3.13 was used for the release checks.
-From this directory on Windows:
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/).
+Python 3.13 is the development default in `.python-version`; the package
+supports Python 3.11 or later. From this directory:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m streamlit run streamlit_app.py
+uv sync --locked
+uv run --locked python -m streamlit run streamlit_app.py
 ```
 
-On macOS/Linux, activate with `source .venv/bin/activate` instead. Open the
-localhost URL printed by Streamlit. The default configuration binds to
+These commands also work on macOS/Linux; activation is unnecessary. uv creates
+an isolated `.venv` and installs the project and its locked dependencies.
+Open the localhost URL printed by Streamlit. The default configuration binds to
 `127.0.0.1`; it does not expose the prototype on the local network.
 After installation, `./run.ps1` is a Windows launch shortcut.
 
@@ -64,11 +64,10 @@ work. The supplied format supports one currency per business and separate
 
 ## Offline command-line reports
 
-Install the project as a package to use the CLI:
+The uv environment includes the project's CLI:
 
 ```powershell
-python -m pip install -e .
-sme-insight sample_data/fabricated_transactions.csv --business DEMO_MARKET_SHOP --output reports
+uv run --locked sme-insight sample_data/fabricated_transactions.csv --business DEMO_MARKET_SHOP --output reports
 ```
 
 This writes `reports/evidence.html` and `reports/evidence.json`. Reusing the same
@@ -78,8 +77,8 @@ browser. [`examples/`](examples/) contains a fabricated example report.
 ## Tests and sample regeneration
 
 ```powershell
-python -m unittest discover -s tests -v
-python scripts/generate_sample.py
+uv run --locked python -m unittest discover -s tests -v
+uv run --locked python scripts/generate_sample.py
 ```
 
 The calculation/report tests use Python's standard library. The dashboard
@@ -87,6 +86,12 @@ checks additionally use Streamlit's AppTest and skip if Streamlit is absent.
 The tests verify exact cash flows, internal-transfer handling, window
 boundaries, business separation, missing data, zero denominators, export
 escaping, dashboard rendering and note isolation when switching businesses.
+
+Use `uv add <package>` to add a dependency and `uv lock --upgrade-package <package>`
+to update one intentionally, then run the tests and commit `pyproject.toml` and
+`uv.lock` together. `requirements.txt` is a compatibility list of direct dependency
+ranges; `requirements-tested.txt` preserves the original release's direct pins.
+`uv.lock` is the complete dependency lock used for development and CI.
 
 ## Project map
 

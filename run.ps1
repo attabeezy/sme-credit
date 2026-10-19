@@ -1,3 +1,4 @@
 $ErrorActionPreference = "Stop"
 Set-Location -LiteralPath $PSScriptRoot
-& python -m streamlit run streamlit_app.py
+& uv run --locked python -m streamlit run streamlit_app.py
+exit $LASTEXITCODE

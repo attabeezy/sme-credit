@@ -7,7 +7,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 SINGLE_FILES = ["README.md", "AGENTS.md", "LICENSE", ".gitignore", ".gitattributes", "pyproject.toml",
-                "requirements.txt", "requirements-tested.txt", "streamlit_app.py", "run.ps1",
+                "requirements.txt", "requirements-tested.txt", ".python-version", "uv.lock",
+                "streamlit_app.py", "run.ps1",
                 ".streamlit/config.toml", ".github/workflows/tests.yml",
                 "sample_data/fabricated_transactions.csv", "sample_data/upload_template.csv",
                 "examples/evidence.html", "examples/evidence.json", "docs/FEATURE_INVENTORY.csv",

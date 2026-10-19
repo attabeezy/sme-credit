@@ -39,24 +39,24 @@ a digital signature or source authentication.
 
 ## Environment and packaging
 
-`requirements.txt` and `pyproject.toml` declare compatible dependency ranges.
-`requirements-tested.txt` records exact direct dependency versions used during
-release verification; it is not a complete transitive lockfile. For a shared
-deployment, resolve and commit a complete environment lock after selecting the
-target Python version and host.
+Use uv by default. `pyproject.toml` declares dependencies and `uv.lock` locks
+the complete dependency graph. `.python-version` selects Python 3.13 for local
+development; CI also tests Python 3.11. Run `uv sync --locked` to create the
+isolated environment. `requirements.txt` remains a direct-dependency compatibility
+list; `requirements-tested.txt` records the original release's direct pins.
 
 To regenerate the fabricated examples, install the package and run:
 
 ```powershell
-python scripts/generate_sample.py
-python -m sme_insight.cli sample_data/fabricated_transactions.csv --business DEMO_MARKET_SHOP --output examples
+uv run --locked python scripts/generate_sample.py
+uv run --locked python -m sme_insight.cli sample_data/fabricated_transactions.csv --business DEMO_MARKET_SHOP --output examples
 ```
 
 To rebuild the release after changes:
 
 ```powershell
-python -m unittest discover -s tests -v
-python scripts/package_release.py
+uv run --locked python -m unittest discover -s tests -v
+uv run --locked python scripts/package_release.py
 ```
 
 The packager includes only an explicit project-file allowlist and rejects
@@ -65,5 +65,5 @@ Git metadata and arbitrary unlisted files. `examples/` is for the supplied
 fabricated output only. Never replace its fixtures with real customer data.
 Reference entries are checked against their snapshot hashes when packaging.
 
-No remote repository has been created or published. No existing source project
-was modified as part of producing this starter.
+The private remote is `https://github.com/attabeezy/sme-credit`. No existing
+source project was modified as part of producing this starter.

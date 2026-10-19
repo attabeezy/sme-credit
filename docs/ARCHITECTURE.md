@@ -15,7 +15,8 @@ Canonical CSV bytes
 Streamlit and pandas are presentation dependencies. The CLI and dashboard use
 the same analytical function, so calculations are not duplicated in UI code.
 The root Streamlit entry point also works from an extracted folder without
-an editable package install. The CLI needs `pip install -e .`.
+an editable package install. `uv sync --locked` installs the package and CLI
+in the isolated project environment.
 
 The `Transaction` dataclass is immutable. The analyzer isolates the selected
 business and reports missing information explicitly. Money is summed as

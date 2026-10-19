@@ -25,6 +25,8 @@ review. The professional makes the lending decision outside the application.
   design is introduced. Do not add cached raw uploads, telemetry or external
   AI/network processing without an explicit product requirement.
 - Validate financial calculations with hand-computable fixtures and edge cases.
-  Run `python -m unittest discover -s tests -v` after meaningful changes.
+  Run `uv run python -m unittest discover -s tests -v` after meaningful changes.
+- Use uv for Python environments, dependency management and commands. Keep
+  `uv.lock` committed; use `uv sync --locked` for a reproducible installation.
 - Keep README, input schema, methodology and submission claims aligned.
 - Do not describe planned evaluations or hosted capabilities as completed.

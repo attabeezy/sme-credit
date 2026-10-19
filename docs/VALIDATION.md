@@ -2,10 +2,31 @@
 
 Date: 2026-10-19.
 
-Environment: Windows, Python 3.13.5, Streamlit 1.54.0, pandas 2.3.3.
-`requirements-tested.txt` records the direct dependency versions; this is not
-a clean transitive-environment lock. CI is configured for Python 3.11/3.13 but
-remote CI execution has not been performed.
+## uv environment rebuild
+
+The copied environment inherited Anaconda's system packages and had an editable
+installation pointing to the previous project folder. It was replaced with an
+isolated uv environment using standalone Python 3.13.14, Streamlit 1.54.0 and
+pandas 2.3.3. `uv.lock` records the complete dependency graph; `.python-version`
+selects the Python 3.13 development series.
+
+All third-party dependencies resolve inside the new `.venv`, user site packages
+are disabled, and the editable installation points to this repository.
+`uv pip check` passed. The CLI produced valid HTML and JSON evidence from the
+fabricated sample in a temporary directory. The full 25-test suite, including
+both dashboard checks, passed using `uv run --locked python -m unittest discover
+-s tests -v`. The CI workflow now uses uv and locked installs on Python 3.11/3.13.
+The first dashboard startup exceeded AppTest's 30-second timeout; a subsequent
+full run passed in 8.98 seconds without changing the timeout. The extracted ZIP's
+full suite also passed in 10.45 seconds.
+The original pip-based GitHub CI run passed; that does not validate the revised
+uv workflow before its own remote run completes.
+
+## Original starter verification
+
+Original environment: Windows, Python 3.13.5, Streamlit 1.54.0, pandas 2.3.3.
+`requirements-tested.txt` preserves its direct pins; `uv.lock` is now the full
+dependency lock. The original checks below used the inherited local environment.
 
 ## New application
 
@@ -51,6 +72,6 @@ asserts the absence of runtime/model/upload directories, checks notebook output
 stripping, extracts the ZIP and runs the new application's test suite.
 
 ```powershell
-python scripts/package_release.py
-python scripts/verify_release.py
+uv run --locked python scripts/package_release.py
+uv run --locked python scripts/verify_release.py
 ```
