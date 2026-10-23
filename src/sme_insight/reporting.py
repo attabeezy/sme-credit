@@ -53,11 +53,11 @@ def html_report(bundle: dict[str, Any]) -> str:
     limitations = "".join(f"<li>{esc(item)}</li>" for item in analysis["limitations"])
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <title>Transaction evidence report</title><style>
-body{{font:15px system-ui;max-width:1000px;margin:40px auto;padding:0 24px;color:#163333}}
-h1,h2{{color:#0f766e}}table{{border-collapse:collapse;width:100%;font-size:13px}}
+body{{font:15px/1.6 system-ui;max-width:1000px;margin:40px auto;padding:24px;color:#0f172a;background:#fff}}
+html{{background:#f8fafc}}h1,h2{{color:#0f766e;letter-spacing:-0.02em}}h2{{margin-top:32px;border-bottom:1px solid #e2e8f0;padding-bottom:8px}}table{{border-collapse:collapse;width:100%;font-size:13px}}
 td,th{{padding:8px;border:1px solid #cbd5e1;text-align:left}}th{{background:#f1f5f9}}
-.notes{{white-space:pre-wrap;overflow-wrap:anywhere}}@media print{{body{{margin:0}}h2,h3{{break-after:avoid}}tr{{break-inside:avoid}}}}
-</style><h1>SME Credit Insight</h1><p>Transaction evidence for professional review</p>
+.notes{{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px}}td{{overflow-wrap:anywhere}}@media print{{html{{background:white}}body{{margin:0}}h2,h3{{break-after:avoid}}tr{{break-inside:avoid}}}}
+</style><h1>SME Credit</h1><p>Transaction evidence for professional review</p>
 <p><b>Business:</b> {esc(analysis['business_id'])} | <b>Currency:</b> {esc(analysis['currency'])}</p>
 <p><b>Observed period:</b> {esc(analysis['coverage']['first_transaction'])} to {esc(analysis['coverage']['last_transaction'])}</p>
 <p>This report contains descriptive calculations and user-entered notes. It provides no credit score, default probability, loan limit, or lending recommendation.</p>

@@ -58,6 +58,21 @@ The source fingerprint is useful provenance, but the report is not an immutable
 audit record. If a hosted service is built, test access boundaries and lifecycle
 behavior in addition to the calculation suite.
 
+## Analyst workspace presentation
+
+Six sidebar views separate overview, cash flows, counterparties/categories,
+accounts/transactions, data quality and professional review/export. The
+`presentation.py` helpers create calendar chart buckets and ledger projections
+from validated records scoped to one business. Chart totals use decimal
+arithmetic before serialization; they exclude explicitly tagged internal
+transfers. Ledger filters affect the displayed records only, not the analytical
+result or exports. Account charts use unconnected balance observations.
+
+Professional notes have session-state values independent of the page widgets,
+so navigation preserves them. A changed input fingerprint or business resets
+notes and view filters; clearing or invalidating the upload also clears that
+review context. Nothing is added to persistent storage.
+
 ## Optional future model use
 
 A model is not required for the current product. A separately evaluated model

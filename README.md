@@ -47,6 +47,17 @@ access; analysis itself runs locally without external service calls.
 - Session-only professional notes, kept separate from calculated evidence.
 - Printable standalone HTML report, JSON evidence bundle and monthly CSV.
 - File fingerprint and calculation version for traceability.
+- Six sidebar views: Overview, Cash flows, Counterparties & categories,
+  Accounts & transactions, Data quality, and Review & export.
+- Interactive daily, Monday-based weekly and monthly external-flow charts,
+  ranked counterparties and category charts, and separate account balance points.
+- Searchable transaction ledger with account, date, direction, category and
+  counterparty filters. Filters affect only the ledger; calculations and exports
+  retain the full selected business. Reset restores all supplied records.
+- Readable coverage and missing-data cards, with advanced provenance available
+  separately. Notes survive navigation; changing the input or business clears
+  notes and view filters. The report preview and printable HTML keep evidence,
+  review questions and professional notes distinct.
 
 There is no credit score, default prediction, approve/decline output, risk
 band, recommended loan amount, or automated claim about repayment capacity.

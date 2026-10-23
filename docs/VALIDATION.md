@@ -1,5 +1,21 @@
 # Release verification
 
+## Analyst workspace verification — 2026-10-23
+
+`uv run python -m unittest discover -s tests -v`: **29 tests passed** after
+the six-view UI update. Additional checks cover calendar chart buckets and
+decimal totals, transfer exclusion, ledger filters and reset, navigation through
+all six views, note retention across navigation, clearing on business/input
+changes, unknown counterparties, zero flows and tied or missing balances.
+The existing calculation and export checks continue to pass.
+
+The local fabricated demonstration was visually inspected in a browser at
+desktop width and a 420-pixel viewport. Overview cards stack without horizontal
+page overflow at the narrow width; monthly flows and account balance points
+rendered in the browser. These are implementation checks, not a professional
+usability study or hosted-deployment validation. The earlier release results
+below remain historical records.
+
 Date: 2026-10-19.
 
 ## uv environment rebuild
