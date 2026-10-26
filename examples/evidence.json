@@ -1,7 +1,7 @@
 {
-  "exported_at_utc": "2026-10-19T12:50:07.357942+00:00",
+  "exported_at_utc": "2026-10-26T02:18:56.722272+00:00",
   "analysis": {
-    "analysis_version": "0.1.0",
+    "analysis_version": "0.2.0",
     "purpose": "Evidence for professional review; no lending recommendation",
     "business_id": "DEMO_MARKET_SHOP",
     "currency": "GHS",
@@ -12,6 +12,7 @@
       "observed_calendar_days": 120,
       "days_with_transactions": 103,
       "days_without_supplied_transactions": 17,
+      "longest_gap_days": 1,
       "statement_completeness_verified": false
     },
     "summary": {
@@ -132,6 +133,164 @@
         "share_of_known_inflows_pct": 1.88
       }
     ],
+    "repeated_outflow_counterparties": [
+      {
+        "counterparty_id": "DEMO_SUPPLIER",
+        "months_with_outflows": 4,
+        "months_observed": 4,
+        "outflow_transactions": 103,
+        "total_outflows": 18234.92,
+        "share_of_external_outflows_pct": 79.06,
+        "categories": "supplier_payment"
+      },
+      {
+        "counterparty_id": "DEMO_UTILITIES",
+        "months_with_outflows": 4,
+        "months_observed": 4,
+        "outflow_transactions": 21,
+        "total_outflows": 3780.0,
+        "share_of_external_outflows_pct": 16.39,
+        "categories": "operating_expense"
+      },
+      {
+        "counterparty_id": "DEMO_FINANCIER",
+        "months_with_outflows": 3,
+        "months_observed": 4,
+        "outflow_transactions": 3,
+        "total_outflows": 1050.0,
+        "share_of_external_outflows_pct": 4.55,
+        "categories": "debt_payment"
+      }
+    ],
+    "largest_transactions": [
+      {
+        "direction": "in",
+        "timestamp": "2026-01-11T15:00:00",
+        "account_id": "DEMO_ACCOUNT_1",
+        "transaction_id": "DEMO_TX_00024",
+        "amount": 600.0,
+        "category": "owner_transfer",
+        "counterparty_id": "DEMO_OWNER",
+        "share_of_external_direction_pct": 1.88
+      },
+      {
+        "direction": "in",
+        "timestamp": "2026-02-05T09:00:00",
+        "account_id": "DEMO_ACCOUNT_1",
+        "transaction_id": "DEMO_TX_00068",
+        "amount": 418.92,
+        "category": "customer_receipt",
+        "counterparty_id": "DEMO_CUSTOMER_2",
+        "share_of_external_direction_pct": 1.31
+      },
+      {
+        "direction": "in",
+        "timestamp": "2026-04-19T09:00:00",
+        "account_id": "DEMO_ACCOUNT_1",
+        "transaction_id": "DEMO_TX_00209",
+        "amount": 418.9,
+        "category": "customer_receipt",
+        "counterparty_id": "DEMO_CUSTOMER_1",
+        "share_of_external_direction_pct": 1.31
+      },
+      {
+        "direction": "in",
+        "timestamp": "2026-03-08T09:00:00",
+        "account_id": "DEMO_ACCOUNT_1",
+        "transaction_id": "DEMO_TX_00129",
+        "amount": 415.82,
+        "category": "customer_receipt",
+        "counterparty_id": "DEMO_CUSTOMER_3",
+        "share_of_external_direction_pct": 1.3
+      },
+      {
+        "direction": "in",
+        "timestamp": "2026-04-06T09:00:00",
+        "account_id": "DEMO_ACCOUNT_1",
+        "transaction_id": "DEMO_TX_00184",
+        "amount": 411.94,
+        "category": "customer_receipt",
+        "counterparty_id": "DEMO_CUSTOMER_1",
+        "share_of_external_direction_pct": 1.29
+      },
+      {
+        "direction": "out",
+        "timestamp": "2026-02-20T15:00:00",
+        "account_id": "DEMO_ACCOUNT_1",
+        "transaction_id": "DEMO_TX_00100",
+        "amount": 350.0,
+        "category": "debt_payment",
+        "counterparty_id": "DEMO_FINANCIER",
+        "share_of_external_direction_pct": 1.52
+      },
+      {
+        "direction": "out",
+        "timestamp": "2026-03-22T15:00:00",
+        "account_id": "DEMO_ACCOUNT_1",
+        "transaction_id": "DEMO_TX_00158",
+        "amount": 350.0,
+        "category": "debt_payment",
+        "counterparty_id": "DEMO_FINANCIER",
+        "share_of_external_direction_pct": 1.52
+      },
+      {
+        "direction": "out",
+        "timestamp": "2026-04-21T15:00:00",
+        "account_id": "DEMO_ACCOUNT_1",
+        "transaction_id": "DEMO_TX_00216",
+        "amount": 350.0,
+        "category": "debt_payment",
+        "counterparty_id": "DEMO_FINANCIER",
+        "share_of_external_direction_pct": 1.52
+      },
+      {
+        "direction": "out",
+        "timestamp": "2026-03-09T11:00:00",
+        "account_id": "DEMO_ACCOUNT_1",
+        "transaction_id": "DEMO_TX_00132",
+        "amount": 249.52,
+        "category": "supplier_payment",
+        "counterparty_id": "DEMO_SUPPLIER",
+        "share_of_external_direction_pct": 1.08
+      },
+      {
+        "direction": "out",
+        "timestamp": "2026-02-19T11:00:00",
+        "account_id": "DEMO_ACCOUNT_1",
+        "transaction_id": "DEMO_TX_00096",
+        "amount": 247.09,
+        "category": "supplier_payment",
+        "counterparty_id": "DEMO_SUPPLIER",
+        "share_of_external_direction_pct": 1.07
+      }
+    ],
+    "coverage_gaps": [
+      {
+        "start": "2026-01-07",
+        "end": "2026-01-07",
+        "days": 1
+      },
+      {
+        "start": "2026-01-14",
+        "end": "2026-01-14",
+        "days": 1
+      },
+      {
+        "start": "2026-01-21",
+        "end": "2026-01-21",
+        "days": 1
+      },
+      {
+        "start": "2026-01-28",
+        "end": "2026-01-28",
+        "days": 1
+      },
+      {
+        "start": "2026-02-04",
+        "end": "2026-02-04",
+        "days": 1
+      }
+    ],
     "account_balances": [
       {
         "account_id": "DEMO_ACCOUNT_1",
@@ -151,7 +310,7 @@
       },
       {
         "topic": "Coverage and activity",
-        "evidence": "Transactions appear on 103 of 120 calendar days between 2026-01-01 and 2026-04-30.",
+        "evidence": "Transactions appear on 103 of 120 calendar days between 2026-01-01 and 2026-04-30. Longest run without supplied transactions: 1 calendar day (2026-01-07 to 2026-01-07).",
         "question": "Does the supplied file cover every relevant account and the full statement period, including cash activity?"
       },
       {
@@ -163,6 +322,16 @@
         "topic": "Known inflow counterparties",
         "evidence": "Largest known counterparty accounts for 24.62% of identified external inflows. Identified inflows cover 100.00% of all external inflows.",
         "question": "Are counterparty identifiers stable, and what is the nature and continuity of these receipts?"
+      },
+      {
+        "topic": "Largest external transactions",
+        "evidence": "Top 5 external inflows: 2265.58 GHS (7.09% of external inflows); largest 600.00 on 2026-01-11 (owner_transfer). Top 5 external outflows: 1546.61 GHS (6.71% of external outflows); largest 350.00 on 2026-02-20 (debt_payment). Period: 2026-01-01 to 2026-04-30; internal transfers excluded.",
+        "question": "Which of the largest transactions are one-off events such as owner funding, borrowing or asset sales, and how do they affect the period totals?"
+      },
+      {
+        "topic": "Repeated outflow counterparties",
+        "evidence": "3 identified counterparties received external outflows in two or more of 4 observed calendar months, totalling 23064.92 GHS (100.00% of external outflows).",
+        "question": "Which repeated payments are contractual obligations such as rent, wages or loan repayments, and are other obligations paid from accounts not supplied?"
       }
     ],
     "limitations": [
