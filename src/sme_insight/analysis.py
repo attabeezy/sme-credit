@@ -12,9 +12,10 @@ from decimal import Decimal, InvalidOperation
 from statistics import pstdev, mean
 from typing import Any
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 MAX_BYTES = 20 * 1024 * 1024
 MAX_ROWS = 100_000
+TOP_N = 5
 FIELDS = ["business_id", "account_id", "transaction_id", "timestamp", "direction",
           "amount", "currency", "category", "counterparty_id", "balance_after"]
 REQUIRED = set(FIELDS[:7])
@@ -136,6 +137,49 @@ def _percent(part: Decimal | int, total: Decimal | int) -> float | None:
     return round(float(part / total * 100), 2) if total else None
 
 
+def _count(number: int, singular: str, plural: str) -> str:
+    return f"{number} {singular if number == 1 else plural}"
+
+
+def _coverage_gaps(active_dates: set[date]) -> list[dict[str, Any]]:
+    """Runs of calendar days without supplied transactions, longest first, then earliest."""
+    days = sorted(active_dates)
+    gaps, cursor = [], days[0]
+    for day in days:
+        if day > cursor:
+            gaps.append({"start": cursor.isoformat(), "end": (day - timedelta(days=1)).isoformat(),
+                         "days": (day - cursor).days})
+        cursor = day + timedelta(days=1)
+    return sorted(gaps, key=lambda gap: (-gap["days"], gap["start"]))[:TOP_N]
+
+
+def _largest(external: list[Transaction], direction: str) -> list[Transaction]:
+    """Largest positive external transactions in one direction; ties keep chronological order."""
+    return sorted((row for row in external if row.direction == direction and row.amount > ZERO),
+                  key=lambda row: (-row.amount, row.timestamp, row.account_id, row.transaction_id))[:TOP_N]
+
+
+def _repeated_outflows(external: list[Transaction], months_observed: int,
+                       outgoing: Decimal) -> list[dict[str, Any]]:
+    """Identified payees with positive external outflows in two or more calendar months."""
+    by_party = defaultdict(list)
+    for row in external:
+        if row.direction == "out" and row.counterparty_id and row.amount > ZERO:
+            by_party[row.counterparty_id].append(row)
+    repeated = []
+    for party, group in by_party.items():
+        months = {row.timestamp.strftime("%Y-%m") for row in group}
+        if len(months) >= 2:
+            total = _total(group, "out")
+            repeated.append({"counterparty_id": party, "months_with_outflows": len(months),
+                             "months_observed": months_observed, "outflow_transactions": len(group),
+                             "total_outflows": float(total),
+                             "share_of_external_outflows_pct": _percent(total, outgoing),
+                             "categories": ", ".join(sorted({row.category for row in group}))})
+    return sorted(repeated, key=lambda item: (-item["months_with_outflows"], -item["total_outflows"],
+                                              item["counterparty_id"]))
+
+
 def analyze(rows: list[Transaction], business_id: str, source_sha256: str = "") -> dict[str, Any]:
     """Summarize one business; missing records never imply confirmed inactivity."""
     tx = sorted((row for row in rows if row.business_id == business_id),
@@ -214,13 +258,19 @@ def analyze(rows: list[Transaction], business_id: str, source_sha256: str = "") 
         issues.append(f"{missing_balance} transactions have no balance; no daily or combined account balance is inferred.")
     if any(row["latest_timestamp_ambiguous"] for row in balances):
         issues.append("Some latest account balances have tied timestamps; latest values are withheld for those accounts.")
-    activity_days = len({row.timestamp.date() for row in tx})
+    active_dates = {row.timestamp.date() for row in tx}
+    activity_days = len(active_dates)
+    gaps = _coverage_gaps(active_dates)
+    coverage_evidence = f"Transactions appear on {activity_days} of {days} calendar days between {start} and {end}."
+    if gaps:
+        coverage_evidence += (f" Longest run without supplied transactions: {_count(gaps[0]['days'], 'calendar day', 'calendar days')}"
+                              f" ({gaps[0]['start']} to {gaps[0]['end']}).")
+    currency = tx[0].currency
     observations = [
         {"topic": "Recorded external cash flow",
-         "evidence": f"{incoming:.2f} in and {outgoing:.2f} out; net {incoming-outgoing:.2f} {tx[0].currency} across {days} observed calendar days.",
+         "evidence": f"{incoming:.2f} in and {outgoing:.2f} out; net {incoming-outgoing:.2f} {currency} across {days} observed calendar days.",
          "question": "Which inflows are sales, borrowing, owner funding, or transfers? Which business costs occur outside these accounts?"},
-        {"topic": "Coverage and activity",
-         "evidence": f"Transactions appear on {activity_days} of {days} calendar days between {start} and {end}.",
+        {"topic": "Coverage and activity", "evidence": coverage_evidence,
          "question": "Does the supplied file cover every relevant account and the full statement period, including cash activity?"},
         {"topic": "Recent recorded inflows",
          "evidence": f"Last 30 calendar days: {current_in:.2f}; preceding 30 days: {previous_in:.2f}. "
@@ -231,12 +281,39 @@ def analyze(rows: list[Transaction], business_id: str, source_sha256: str = "") 
         observations.append({"topic": "Known inflow counterparties",
                              "evidence": f"Largest known counterparty accounts for {concentration[0]['share_of_known_inflows_pct']:.2f}% of identified external inflows. Identified inflows cover {_percent(sum(by_party.values(), ZERO), incoming):.2f}% of all external inflows.",
                              "question": "Are counterparty identifiers stable, and what is the nature and continuity of these receipts?"})
+    direction_totals = {"in": incoming, "out": outgoing}
+    largest = {direction: _largest(external, direction) for direction in ("in", "out")}
+    largest_rows = [{"direction": direction, "timestamp": row.timestamp.isoformat(), "account_id": row.account_id,
+                     "transaction_id": row.transaction_id, "amount": float(row.amount), "category": row.category,
+                     "counterparty_id": row.counterparty_id or None,
+                     "share_of_external_direction_pct": _percent(row.amount, direction_totals[direction])}
+                    for direction, group in largest.items() for row in group]
+    largest_evidence = []
+    for direction, label in (("in", "inflows"), ("out", "outflows")):
+        group = largest[direction]
+        if group:
+            top = sum((row.amount for row in group), ZERO)
+            largest_evidence.append(
+                f"Top {len(group)} external {label}: {top:.2f} {currency} ({_percent(top, direction_totals[direction]):.2f}% of external {label});"
+                f" largest {group[0].amount:.2f} on {group[0].timestamp.date()} ({group[0].category}).")
+    if largest_evidence:
+        largest_evidence.append(f"Period: {start} to {end}; internal transfers excluded.")
+        observations.append({"topic": "Largest external transactions", "evidence": " ".join(largest_evidence),
+                             "question": "Which of the largest transactions are one-off events such as owner funding, borrowing or asset sales, and how do they affect the period totals?"})
+    repeated = _repeated_outflows(external, len(month_rows), outgoing)
+    if repeated:
+        repeated_ids = {item["counterparty_id"] for item in repeated}
+        repeated_total = _total([row for row in external if row.counterparty_id in repeated_ids], "out")
+        observations.append({"topic": "Repeated outflow counterparties",
+                             "evidence": f"{_count(len(repeated), 'identified counterparty', 'identified counterparties')} received external outflows in two or more of {len(month_rows)} observed calendar months, totalling {repeated_total:.2f} {currency} ({_percent(repeated_total, outgoing):.2f}% of external outflows).",
+                             "question": "Which repeated payments are contractual obligations such as rent, wages or loan repayments, and are other obligations paid from accounts not supplied?"})
     return {
         "analysis_version": VERSION, "purpose": "Evidence for professional review; no lending recommendation",
-        "business_id": business_id, "currency": tx[0].currency, "source_sha256": source_sha256,
+        "business_id": business_id, "currency": currency, "source_sha256": source_sha256,
         "coverage": {"first_transaction": start.isoformat(), "last_transaction": end.isoformat(),
                      "observed_calendar_days": days, "days_with_transactions": activity_days,
                      "days_without_supplied_transactions": days - activity_days,
+                     "longest_gap_days": gaps[0]["days"] if gaps else 0,
                      "statement_completeness_verified": False},
         "summary": {"transactions": len(tx), "accounts": len({row.account_id for row in tx}),
                     "recorded_inflows": float(_total(tx, "in")), "recorded_outflows": float(_total(tx, "out")),
@@ -251,7 +328,8 @@ def analyze(rows: list[Transaction], business_id: str, source_sha256: str = "") 
                        "current_inflows": float(current_in), "previous_inflows": float(previous_in),
                        "span_covers_both_windows": windows_comparable, "inflow_change_pct": change},
         "monthly": month_rows, "categories": categories, "counterparties": concentration,
-        "account_balances": balances, "observations": observations, "limitations": issues,
+        "repeated_outflow_counterparties": repeated, "largest_transactions": largest_rows,
+        "coverage_gaps": gaps, "account_balances": balances, "observations": observations, "limitations": issues,
     }
 
 
