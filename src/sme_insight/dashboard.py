@@ -100,6 +100,12 @@ def cash_flows(result, rows):
     with st.expander("Calculation and monthly evidence"):
         st.write("Change = (current inflows − previous inflows) / previous inflows × 100. Both windows contain 30 calendar days, anchored to the last supplied transaction. An observed span does not establish statement completeness.")
         table(result["monthly"])
+    st.subheader("Largest external transactions")
+    st.caption("Up to five per direction across the observed period, internal transfers excluded. Share = transaction amount / external total for its direction × 100.")
+    if result["largest_transactions"]:
+        table(result["largest_transactions"])
+    else:
+        st.info("No positive external transactions were supplied.")
 
 
 def ranked_chart(records, name, amount, currency, *, percentage=False):
@@ -126,6 +132,12 @@ def counterparties(result, rows):
             table(result["counterparties"])
     else:
         st.info("No identified positive external inflows were supplied.")
+    st.subheader("Repeated outflow counterparties")
+    st.caption(f"Identified payees with positive external outflows in two or more of {len(result['monthly'])} observed calendar months; first and last months may be partial. Share = payee total / all external outflows × 100. Repetition in supplied records does not establish a fixed obligation.")
+    if result["repeated_outflow_counterparties"]:
+        table(result["repeated_outflow_counterparties"])
+    else:
+        st.info("No identified payee received external outflows in more than one calendar month.")
     st.subheader("Supplied transaction categories")
     st.caption("Amounts and counts cover the observed period above and include internal transfers. Categories are supplied annotations, not independently verified business classifications.")
     for field, label, color in (("inflows", "Recorded inflows", "#2563EB"), ("outflows", "Recorded outflows", "#C65D17")):
@@ -200,6 +212,12 @@ def quality(result, rows):
                 st.markdown("**" + label + "**")
                 st.write(value)
     st.caption("All measures cover the observed period above. Identified-inflow coverage = identified external inflows / all external inflows × 100; unavailable when the denominator is zero. A 60-day span does not verify completeness.")
+    st.subheader("Runs without supplied transactions")
+    st.caption("Longest runs of calendar days inside the observed period with no supplied records, longest first. A run can reflect inactivity, a partial export or activity in accounts not supplied.")
+    if result["coverage_gaps"]:
+        table(result["coverage_gaps"])
+    else:
+        st.info("Every calendar day in the observed period has at least one supplied transaction.")
     st.subheader("Evidence limitations")
     for limitation in result["limitations"]:
         st.info(limitation)
