@@ -42,9 +42,9 @@ def html_report(bundle: dict[str, Any]) -> str:
     esc = lambda value: html.escape(str(value))
     analysis, review = bundle["analysis"], bundle["professional_review"]
 
-    def table(rows: list[dict[str, Any]]) -> str:
+    def table(rows: list[dict[str, Any]], empty: str = "No observations available.") -> str:
         if not rows:
-            return "<p>No observations available.</p>"
+            return f"<p>{esc(empty)}</p>"
         headers = "".join(f"<th>{esc(key.replace('_', ' '))}</th>" for key in rows[0])
         body = "".join("<tr>" + "".join(f"<td>{esc('Unavailable' if value is None else value)}</td>" for value in row.values()) + "</tr>" for row in rows)
         return f"<table><thead><tr>{headers}</tr></thead><tbody>{body}</tbody></table>"
@@ -65,6 +65,9 @@ td,th{{padding:8px;border:1px solid #cbd5e1;text-align:left}}th{{background:#f1f
 <h2>Monthly recorded external flows</h2>{table(analysis['monthly'])}
 <h2>Transaction categories</h2>{table(analysis['categories'])}
 <h2>Inflow counterparties</h2>{table(analysis['counterparties'][:10])}
+<h2>Repeated outflow counterparties</h2><p>Identified payees with positive external outflows in two or more observed calendar months. Share = payee total / all external outflows × 100. Repetition does not establish a fixed obligation.</p>{table(analysis['repeated_outflow_counterparties'])}
+<h2>Largest external transactions</h2><p>Up to five per direction, internal transfers excluded. Share = transaction amount / external total for its direction × 100.</p>{table(analysis['largest_transactions'])}
+<h2>Runs without supplied transactions</h2><p>Longest runs of calendar days inside the observed period with no supplied records. A run is not verified inactivity.</p>{table(analysis['coverage_gaps'], 'Every calendar day in the observed period has at least one supplied transaction.')}
 <h2>Account balance observations</h2>{table(analysis['account_balances'])}
 <h2>Observations and review questions</h2>{observations}
 <h2>Data limitations</h2><ul>{limitations}</ul>
