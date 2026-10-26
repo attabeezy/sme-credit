@@ -1,16 +1,18 @@
 """Dashboard navigation, evidence exploration and context isolation checks."""
 
 import importlib.util
+import sys
 import unittest
 from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tests"))
+
 from test_analysis import data, row
 from sme_insight.analysis import parse_csv, analyze
 from sme_insight.presentation import flow_buckets, ledger_rows, balance_points
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 class PresentationTests(unittest.TestCase):
@@ -70,6 +72,16 @@ class DashboardTests(unittest.TestCase):
         app.selectbox(key="business").select("DEMO_REPAIR_SERVICE").run()
         self.assertEqual(app.text_area(key="note_widget_review_notes").value, "")
         self.assertEqual(app.text_input(key="note_widget_reviewer").value, "")
+
+    def test_added_evidence_sections_render(self):
+        app = self.app()
+        expected = {"Cash flows": "Largest external transactions",
+                    "Counterparties & categories": "Repeated outflow counterparties",
+                    "Data quality": "Runs without supplied transactions"}
+        for page, heading in expected.items():
+            app.radio(key="navigation").set_value(page).run()
+            self.assertEqual(len(app.exception), 0, page)
+            self.assertIn(heading, [item.value for item in app.subheader], page)
 
     def test_ledger_filter_reset_and_business_switch(self):
         app = self.app()
