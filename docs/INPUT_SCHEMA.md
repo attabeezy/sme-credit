@@ -41,7 +41,7 @@ money types such as `CREDIT`, `TRANSFER` or `CASH_OUT` do not establish whether
 a flow is sales, borrowing or an internal transfer. Do not automatically map
 `CREDIT` to customer sales or `DEBIT` to business expense.
 
-## Validation and limits
+## Validation rules
 
 - Required values cannot be blank. Duplicate column names, duplicate IDs within
   an account, malformed row lengths and unsupported categories are rejected.
@@ -53,10 +53,10 @@ a flow is sales, borrowing or an internal transfer. Do not automatically map
   to 256 characters. A business may span at most 3,660 days between its first
   and last supplied transaction.
 - Amounts and balances must be finite and no greater than 1 trillion in
-  magnitude. Two-decimal arithmetic is intentional; currencies with different
-  minor-unit conventions need an explicit extension.
-- Unknown extra columns are ignored analytically. They are still present in
-  the uploaded bytes in memory: remove unnecessary identifiers before upload.
+  magnitude. Two-decimal arithmetic is used; currencies with different
+  minor-unit conventions require explicit adapter handling.
+- Unknown extra columns are ignored analytically. They remain in the uploaded
+  bytes in memory: remove unnecessary identifiers before upload.
 - No rows are silently dropped, deduplicated, winsorized, filled or recategorized.
 - Zero-value transactions are allowed and count toward activity; they contribute
   no monetary amount. They are excluded from positive-inflow concentration.
