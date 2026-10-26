@@ -1,2 +1,3 @@
-# Preserve release-manifest and reference-snapshot checksums on every platform.
+# Preserve fixture line endings: sample_data/fabricated_transactions.csv has CRLF
+# from Python's csv writer, and the bytes are referenced by tests and examples.
 * -text
