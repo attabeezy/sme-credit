@@ -4,6 +4,10 @@ This repository builds analytical evidence for professional SME/micro-credit
 review. The professional makes the lending decision outside the application.
 
 - Keep calculations, interpretive questions and human-authored notes distinct.
+- Expert-controlled simulations and what-if scenarios are within product scope.
+  Keep user-entered assumptions and hypothetical results separate from recorded
+  evidence and professional notes. State the baseline period, units, formulas
+  and limitations; never present scenarios as predictions or lending advice.
 - Never add approval/decline, credit scores, risk bands, default probabilities,
   recommended loan amounts, or prescriptive lending conclusions by default.
 - Every observation must identify its period, denominator and calculation.

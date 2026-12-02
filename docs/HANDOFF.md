@@ -26,6 +26,13 @@ a digital signature or source authentication.
 
 ## Suggested next work
 
+Expert-controlled simulations and what-if scenarios are now within the planned
+scope. Agree useful assumptions and baseline comparisons with professionals
+before implementation. Keep assumptions and hypothetical calculations distinct
+from recorded evidence and notes; expose formulas and limitations without
+producing predictions or lending recommendations. No scenario tool is
+implemented in the current release.
+
 1. Run the app and inspect the fabricated demonstration with a financial
    professional. Confirm the evidence they need and language they understand.
 2. Confirm the intended submission's requirements and whether an analytics

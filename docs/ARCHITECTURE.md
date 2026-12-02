@@ -73,6 +73,17 @@ so navigation preserves them. A changed input fingerprint or business resets
 notes and view filters; clearing or invalidating the upload also clears that
 review context. Nothing is added to persistent storage.
 
+## Planned expert-controlled scenarios
+
+Scenario calculations can be deterministic and do not require a model. Keep
+the source transactions and baseline analysis intact; apply explicit expert
+assumptions to a separate hypothetical calculation. Scope each scenario to
+one business, currency and stated baseline period. Preserve missingness and
+the existing transfer and account-balance rules. Show the assumptions,
+formulas, units, denominators and limitations alongside baseline and scenario
+results. Any future scenario export must preserve this separation from
+recorded evidence and human notes. Scenario controls are not implemented yet.
+
 ## Optional future model use
 
 A model is not required for the current product. A separately evaluated model

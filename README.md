@@ -1,4 +1,4 @@
-# SME Credit Insight
+# SME Credit
 
 **Transaction evidence for SME and micro-credit professionals.**
 
@@ -139,6 +139,13 @@ For the behavioral features that differ between instances, start with
 [`docs/FEATURE_INVENTORY.csv`](docs/FEATURE_INVENTORY.csv).
 
 ## Prototype boundary
+
+Expert-controlled simulations and what-if scenarios are planned, not yet
+implemented. Professionals will be able to explore explicit assumptions
+alongside recorded evidence. Each scenario must identify its baseline period,
+units, assumptions, formulas and limitations, with hypothetical results kept
+separate from recorded figures and professional notes. Scenarios will not
+produce forecasts, lending recommendations or automated decisions.
 
 This is a local, runnable foundation. It has no authentication, persistent
 case store, source-statement verification, or institutional decision workflow.

@@ -42,6 +42,18 @@ They also need a portable evidence brief and space to document follow-up.
 
 ## Implemented versus planned
 
+Expert-controlled simulations and what-if scenarios are within scope as
+planned functionality. A professional defines the assumptions and examines
+their hypothetical effects against an explicit historical baseline. For
+example, they could explore changes in recorded inflows or outflows over the
+same baseline period. Assumptions are not estimated likelihoods or predictions.
+
+Scenario views and exports must distinguish recorded evidence, user-entered
+assumptions, hypothetical calculated results and professional interpretation.
+Each scenario must state the selected business, currency, baseline period,
+denominators, formulas and limitations. Scenarios must not silently alter
+source transactions or imply profit, repayment capacity or recommended terms.
+
 Implemented: CSV validation, descriptive metrics, structured observations,
 local upload UI, multi-business selection, professional notes and exports.
 
@@ -65,6 +77,6 @@ research findings as validation of this tool.
 
 ## Naming and presentation
 
-Working name: **SME Credit Insight**. It can be renamed for the submission.
+Working name: **SME Credit**. It can be renamed for the submission.
 Describe it as an analytical workspace or transaction evidence assistant.
 Avoid presenting generic transaction patterns as judgments about a person.

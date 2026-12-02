@@ -39,6 +39,17 @@ are no good/bad labels, risk thresholds, behavioral diagnoses or suggested
 lending outcomes. Unknowns stay visible rather than being filled with model
 estimates. Professional notes are exported separately from these observations.
 
+## Planned scenario methodology
+
+Expert-controlled scenarios are planned functionality. A scenario must use
+an explicit historical baseline and professional-supplied assumptions, with
+formulas, periods, units and denominators visible. For example, multiplying
+baseline external inflows by an expert-entered factor is a hypothetical
+calculation for that same period, not a forecast. Retain missing values and
+coverage limitations; a scenario does not establish statement completeness.
+Keep hypothetical results separate from recorded metrics and professional
+notes, and do not interpret simulated net flow as profit or repayment capacity.
+
 ## Traceability limits
 
 The SHA-256 covers the exact uploaded CSV bytes, including ignored columns.

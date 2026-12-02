@@ -2,7 +2,7 @@
 
 ## Working title
 
-**SME Credit Insight: A Transaction Evidence Workspace for Human-Led
+**SME Credit: A Transaction Evidence Workspace for Human-Led
 Micro-Credit Review**
 
 ## Problem and proposed contribution
@@ -34,6 +34,13 @@ planned to assess analytical correctness, review efficiency, comprehension
 and the quality of requests for additional evidence.
 
 ## What can be demonstrated now
+
+Expert-controlled simulations and what-if scenarios are planned extensions,
+not current demonstration capabilities. They will expose professional-entered
+assumptions and hypothetical results separately from historical evidence,
+with explicit baseline periods, formulas and limitations. They must not be
+described as predictive models or evaluated capabilities before implementation
+and evaluation.
 
 - A self-contained local upload-and-analysis application.
 - Three explicitly fabricated demonstration businesses.
